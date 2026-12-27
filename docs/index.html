@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self' https://accounts.google.com/gsi/style; connect-src 'self' https://accounts.google.com/gsi/ https://www.googleapis.com https://api.dropboxapi.com https://content.dropboxapi.com https://g.api.mega.co.nz https://*.userstorage.mega.co.nz https://*.userstorage.mega.nz; frame-src blob: https://accounts.google.com/gsi/; img-src 'self' blob:; media-src blob:"
+    />
+    <meta name="referrer" content="strict-origin" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CloudHub • Files</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="cloud" viewBox="0 0 24 24">
+        <path
+          d="M7 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.4 1.7A4.2 4.2 0 0 1 19 19Z"
+        />
+        <path d="m9 14 3-3 3 3m-3-3v8" />
+      </symbol>
+      <symbol id="folder" viewBox="0 0 24 24">
+        <path
+          d="M2 7V5q0-2 2-2h6l3 3h7q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"
+          fill="currentColor"
+          stroke="none"
+        />
+        <path d="M2 9h20" stroke="white" opacity=".48" />
+      </symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h5" />
+      </symbol>
+      <symbol id="find" viewBox="0 0 24 24">
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" />
+      </symbol>
+      <symbol id="reload" viewBox="0 0 24 24">
+        <path d="M21 10a9 9 0 1 0 0 5M21 4v6h-6" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z" />
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M12 4v16M4 12h16" />
+      </symbol>
+      <symbol id="drive" viewBox="0 0 24 24">
+        <rect x="3" y="12" width="18" height="8" rx="2" />
+        <path d="m3 14 3-10h12l3 10M7 16h1m4 0h1" />
+      </symbol>
+    </svg>
+    <aside>
+      <header>
+        <span class="brand"
+          ><svg><use href="#cloud" /></svg></span
+        >CloudHub
+      </header>
+      <h2>Storage accounts</h2>
+      <nav id="accounts" aria-label="Storage accounts"></nav>
+      <div class="tip">
+        Private session<br /><small>Connections clear on reload.</small>
+      </div>
+    </aside>
+    <main>
+      <div class="bar">
+        <label
+          ><svg><use href="#find" /></svg
+          ><input
+            type="search"
+            id="filter"
+            placeholder="Search this folder"
+            aria-label="Search this folder" /></label
+        ><button
+          id="refresh"
+          title="Refresh folder"
+          aria-label="Refresh folder"
+        >
+          <svg><use href="#reload" /></svg></button
+        ><button id="theme" title="Switch theme" aria-label="Switch theme">
+          <svg><use href="#moon" /></svg>
+        </button>
+      </div>
+      <section id="summary">
+        <div>
+          <small id="state"></small>
+          <h1></h1>
+          <div id="quota"></div>
+          <progress max="1" value="0" aria-label="Space used"></progress>
+        </div>
+        <button id="connect"></button>
+      </section>
+      <div id="notice" role="status"></div>
+      <section id="files">
+        <div class="tools">
+          <nav id="crumbs" aria-label="Folder path"></nav>
+          <div class="actions">
+            <button id="folderBtn">New folder</button
+            ><button id="textBtn">New text</button
+            ><button class="primary" id="upload">
+              <svg><use href="#cloud" /></svg>Upload
+            </button>
+          </div>
+        </div>
+        <input hidden type="file" id="picker" multiple />
+        <div class="list">
+          <div class="row head">
+            <span>Name</span><span>Size</span><span></span>
+          </div>
+          <div id="rows"></div>
+        </div>
+        <div id="drop">Drop files here to upload</div>
+      </section>
+    </main>
+    <dialog aria-labelledby="title">
+      <div class="tools">
+        <h3 id="title"></h3>
+        <button id="close" aria-label="Close">✕</button>
+      </div>
+      <div id="viewer"></div>
+      <div id="controls"></div>
+    </dialog>
+  </body>
+</html>

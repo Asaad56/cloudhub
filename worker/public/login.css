@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light dark;
+  font: 16px/1.5 system-ui;
+}
+main {
+  max-width: 22rem;
+  margin: 8vh auto;
+  padding: 20px;
+}
+input,
+button {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 12px;
+  font: inherit;
+  border: 1px solid #9998;
+  margin: 6px 0 20px;
+}
+button {
+  background: #4547ce;
+  color: white;
+  cursor: pointer;
+}
+strong {
+  color: light-dark(#4547ce, #b9bbff);
+}

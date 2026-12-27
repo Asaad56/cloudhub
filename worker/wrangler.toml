@@ -1,0 +1,13 @@
+name = "cloudhub-access"
+main = "worker.js"
+compatibility_date = "2025-10-01"
+workers_dev = true
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+[vars]
+SITE_ORIGIN = "https://asaad56.github.io"
+STORAGE_HOSTS = "storage.blomp.com"
+[observability]
+enabled = false

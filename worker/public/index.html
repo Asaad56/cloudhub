@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Connect to CloudHub</title
+  ><link rel="stylesheet" href="/login.css" />
+  <main>
+    <strong>CloudHub</strong>
+    <h1>Connect account</h1>
+    <p id="info"></p>
+    <form hidden>
+      <label>Email<input type="email" required autocomplete="off" /></label
+      ><label
+        >Password<input type="password" required autocomplete="off" /></label
+      ><label id="second"
+        >Two-factor code, if enabled<input
+          inputmode="numeric"
+          autocomplete="one-time-code" /></label
+      ><button>Connect</button>
+    </form>
+    <p role="status"></p>
+  </main>
+  <script type="module" src="/login.js"></script>
+</html>
